@@ -1,12 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { site } from "@/data/site";
+import { useLang } from "@/i18n/LanguageProvider";
 
 /*
  * Footer: yrityksen nimi, y-tunnus, linkit ja copyright.
- * Tiedot tulevat src/data/site.ts:stä.
+ * Perustiedot src/data/site.ts:stä (DEMO), tekstit sanakirjasta.
  */
 export default function Footer() {
-  // PLACEHOLDER: kiinteä vuosi voidaan korvata dynaamisella tarvittaessa
+  const { t } = useLang();
+  // DEMO: kiinteä vuosi (voidaan korvata dynaamisella tarvittaessa)
   const year = 2026;
 
   return (
@@ -16,16 +20,18 @@ export default function Footer() {
           {/* Yritystiedot */}
           <div>
             <p className="text-lg font-bold">{site.companyName}</p>
-            {/* PLACEHOLDER: y-tunnus */}
-            <p className="mt-2 text-sm text-muted">Y-tunnus: {site.businessId}</p>
+            {/* DEMO: Y-tunnus (paikkamerkki) */}
+            <p className="mt-2 text-sm text-muted">
+              {t.footer.businessId}: {site.businessId}
+            </p>
           </div>
 
           {/* Linkit */}
           <nav className="flex flex-col gap-2">
             <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-muted">
-              Sivut
+              {t.footer.pages}
             </p>
-            {site.navLinks.map((link) => (
+            {t.nav.links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -39,9 +45,9 @@ export default function Footer() {
           {/* Yhteystiedot */}
           <div className="flex flex-col gap-2">
             <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-muted">
-              Yhteystiedot
+              {t.footer.contact}
             </p>
-            {/* PLACEHOLDER: puhelin ja sähköposti */}
+            {/* DEMO: puhelin ja sähköposti (ei oikeita) */}
             <a
               href={`tel:${site.phone.replace(/\s/g, "")}`}
               className="text-sm text-muted transition-colors hover:text-text"
@@ -58,7 +64,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-border pt-6 text-sm text-muted">
-          © {year} {site.companyName}. Kaikki oikeudet pidätetään.
+          © {year} {site.companyName}. {t.footer.rights}
         </div>
       </div>
     </footer>
