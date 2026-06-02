@@ -17,10 +17,15 @@ const config: Config = {
         text: "var(--color-text)",
         muted: "var(--color-muted)",
         border: "var(--color-border)",
+        primary: {
+          DEFAULT: "var(--color-primary)",
+          hover: "var(--color-primary-hover)",
+        },
         accent: {
           DEFAULT: "var(--color-accent)",
           hover: "var(--color-accent-hover)",
           soft: "var(--color-accent-soft)",
+          ink: "var(--color-accent-ink)",
         },
       },
       fontFamily: {

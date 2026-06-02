@@ -2,19 +2,17 @@
  * ============================================================
  *  YRITYKSEN TIEDOT — VAIHDA ASIAKASKOHTAISET TIEDOT TÄSTÄ
  * ============================================================
- *  Kaikki yhteystiedot ja yrityksen nimi tulevat tästä yhdestä
- *  paikasta. Korvaa PLACEHOLDER-arvot asiakkaan oikeilla tiedoilla.
+ *  Kielestä riippumattomat perustiedot (nimi, yhteystiedot).
+ *  Käännettävät tekstit ovat sanakirjassa: src/i18n/dictionary.ts.
+ *
+ *  HUOM: Tämä on DEMO. Yhteystiedot ovat paikkamerkkejä — älä
+ *  käytä oikeaa puhelinnumeroa tai sähköpostia ennen kuin
+ *  asiakkaan oikeat tiedot on lisätty.
  */
 export const site = {
-  companyName: "Yrityksen Nimi", // PLACEHOLDER: asiakkaan yrityksen nimi
-  industry: "[ala]", // PLACEHOLDER: esim. "putki", "sähkö", "siivous"
-  city: "[kaupunki]", // PLACEHOLDER: esim. "Tampere"
-  phone: "+358 40 123 4567", // PLACEHOLDER: puhelinnumero
-  email: "asiakaspalvelu@yritys.fi", // PLACEHOLDER: sähköposti
-  businessId: "1234567-8", // PLACEHOLDER: y-tunnus
-  navLinks: [
-    { label: "Palvelut", href: "/palvelut" },
-    { label: "Meistä", href: "/#meista" },
-    { label: "Yhteystiedot", href: "/yhteystiedot" },
-  ],
+  companyName: "Oulun Putkimestarit", // DEMO: yrityksen nimi (vaihdettavissa)
+  city: "Oulu",
+  phone: "+358 40 000 0000", // DEMO-numero — ei oikea, vaihda asiakkaan numeroon
+  email: "info@oulunputkimestarit.fi", // DEMO-osoite — placeholder
+  businessId: "1234567-8", // DEMO: Y-tunnus (paikkamerkki)
 };

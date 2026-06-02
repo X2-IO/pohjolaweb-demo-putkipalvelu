@@ -23,7 +23,7 @@ export default function SectionHeading({
   return (
     <FadeIn className={`max-w-2xl ${alignment}`}>
       {eyebrow && (
-        <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent-ink">
           {eyebrow}
         </p>
       )}
