@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
+import { LanguageProvider } from "@/i18n/LanguageProvider";
 
 // Inter ladataan ja sidotaan --font-sans -muuttujaan (ks. tailwind.config.ts)
 const inter = Inter({
@@ -12,10 +13,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  // PLACEHOLDER: korvaa asiakkaan tiedoilla (SEO)
-  title: "Yrityksen Nimi — Luotettava palvelu",
+  // DEMO (SEO): putkialan meta-tiedot. Oletuskieli suomi.
+  title: "Oulun Putkimestarit — Putkityöt ammattitaidolla Oulun seudulla",
   description:
-    "Ammattitaitoista ja luotettavaa palvelua paikallisesti. Pyydä maksuton tarjous tänään.",
+    "LVI- ja putkialan ammattilainen Oulun seudulla: käyttövesi, lämmitys, viemäröinti, putkiremontit ja päivystys. Sertifioidut asentajat ja KVV-työnjohto. Pyydä maksuton tarjous.",
 };
 
 export default function RootLayout({
@@ -26,9 +27,12 @@ export default function RootLayout({
   return (
     <html lang="fi" className={inter.variable}>
       <body>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        {/* LanguageProvider tarjoaa FI/EN-kielenvaihdon koko sivustolle */}
+        <LanguageProvider>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

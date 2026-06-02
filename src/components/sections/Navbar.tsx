@@ -4,26 +4,29 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { site } from "@/data/site";
+import { useLang } from "@/i18n/LanguageProvider";
 import Button from "@/components/ui/Button";
+import LangToggle from "@/components/ui/LangToggle";
 
 /*
- * Sticky-navigaatio. Selkeä ja yksinkertainen.
- * Logo on tekstipaikkamerkki — korvaa kuvalla tai asiakkaan nimellä.
+ * Sticky-navigaatio. Logo on tekstipaikkamerkki (yrityksen nimi).
+ * Linkkien tekstit ja CTA tulevat sanakirjasta (FI/EN).
  */
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { t } = useLang();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur">
       <nav className="mx-auto flex h-16 max-w-content items-center justify-between px-5 sm:px-6 lg:px-8">
-        {/* PLACEHOLDER: korvaa logo asiakkaan logolla tai nimellä */}
-        <Link href="/" className="text-xl font-bold tracking-tight">
+        {/* DEMO: tekstilogo (yrityksen nimi). Korvaa halutessasi kuvalla. */}
+        <Link href="/" className="text-xl font-bold tracking-tight text-text">
           {site.companyName}
         </Link>
 
         {/* Työpöytävalikko */}
         <div className="hidden items-center gap-8 md:flex">
-          {site.navLinks.map((link) => (
+          {t.nav.links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -32,28 +35,31 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          <LangToggle />
           <Button href="/yhteystiedot" className="px-4 py-2 text-sm">
-            Pyydä tarjous
+            {t.nav.cta}
           </Button>
         </div>
 
-        {/* Mobiilivalikon avaus */}
-        <button
-          type="button"
-          className="md:hidden"
-          aria-label={open ? "Sulje valikko" : "Avaa valikko"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobiilin oikea reuna: kielinappi + valikon avaus */}
+        <div className="flex items-center gap-3 md:hidden">
+          <LangToggle />
+          <button
+            type="button"
+            aria-label={open ? "Sulje valikko" : "Avaa valikko"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobiilivalikko */}
       {open && (
         <div className="border-t border-border bg-bg md:hidden">
           <div className="flex flex-col gap-1 px-5 py-4 sm:px-6">
-            {site.navLinks.map((link) => (
+            {t.nav.links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -63,11 +69,8 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Button
-              href="/yhteystiedot"
-              className="mt-2 w-full"
-            >
-              Pyydä tarjous
+            <Button href="/yhteystiedot" className="mt-2 w-full">
+              {t.nav.cta}
             </Button>
           </div>
         </div>
