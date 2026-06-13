@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import FadeIn from "@/components/motion/FadeIn";
@@ -18,11 +19,27 @@ export default function ServicesPage() {
   return (
     <>
       <Section className="bg-bg">
-        <SectionHeading
-          eyebrow={t.servicesPage.eyebrow}
-          title={t.servicesPage.title}
-          subtitle={t.servicesPage.subtitle}
-        />
+        {/* Otsikko + kuva rinnakkain */}
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <SectionHeading
+            eyebrow={t.servicesPage.eyebrow}
+            title={t.servicesPage.title}
+            subtitle={t.servicesPage.subtitle}
+            align="left"
+          />
+          <FadeIn delay={0.1}>
+            {/* real photo — swap if needed */}
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-surface">
+              <Image
+                src="https://images.unsplash.com/photo-1694827893591-af9b80361599?q=80&w=1200&auto=format"
+                alt="Kaksi kuparista käyttövesiputkea seinärakenteen sisällä"
+                fill
+                sizes="(max-width: 1024px) 90vw, 520px"
+                className="object-cover"
+              />
+            </div>
+          </FadeIn>
+        </div>
 
         <div className="mt-12 space-y-6">
           {services.map((service, i) => (

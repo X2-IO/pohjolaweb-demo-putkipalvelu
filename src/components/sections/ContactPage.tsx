@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Phone, Mail, MapPin } from "lucide-react";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -23,6 +24,19 @@ export default function ContactPage() {
         title={t.contact.title}
         subtitle={t.contact.subtitle}
       />
+
+      {/* Kuvabanneri (real photo — swap if needed) */}
+      <FadeIn className="mt-10">
+        <div className="relative aspect-[21/9] overflow-hidden rounded-2xl border border-border bg-surface">
+          <Image
+            src="https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?q=80&w=1600&auto=format"
+            alt="Putkimiehen työkaluja: jakoavain, ruuvimeisseli ja pihdit pöydällä"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+      </FadeIn>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-2">
         {/* Yhteystietolista — DEMO-tiedot (src/data/site.ts) */}

@@ -1,12 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { useLang } from "@/i18n/LanguageProvider";
 import Button from "@/components/ui/Button";
 
 /*
  * Hero-osio: iso otsikko, alaotsikko ja kaksi CTA-painiketta.
- * Oikealla värilaatikko kuvan paikkamerkkinä (ei kuvia pohjassa).
+ * Oikealla aito kuva (next/image).
  */
 const container = {
   hidden: {},
@@ -54,16 +55,21 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Kuvan paikkamerkki — värilaatikko (DEMO: korvaa kuvalla, esim. next/image) */}
+        {/* Hero-kuva (real photo — swap if needed) */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
-          className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-accent-soft"
+          className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-surface shadow-sm"
         >
-          <span className="text-sm font-medium text-accent-ink">
-            {t.hero.imageLabel}
-          </span>
+          <Image
+            src="https://images.unsplash.com/photo-1769376695235-d3253548a5d7?q=80&w=1400&auto=format"
+            alt={t.hero.imageAlt}
+            fill
+            priority
+            sizes="(max-width: 1024px) 90vw, 560px"
+            className="object-cover"
+          />
         </motion.div>
       </div>
     </section>

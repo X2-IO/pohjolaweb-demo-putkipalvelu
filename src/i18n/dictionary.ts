@@ -29,6 +29,7 @@ const fi = {
     ctaPrimary: "Pyydä tarjous",
     ctaSecondary: "Tutustu palveluihin",
     imageLabel: "Kuvan paikka",
+    imageAlt: "Kuparisia käyttövesiputkia ja kulmaliitoksia lähikuvassa",
   },
   services: {
     eyebrow: "Palvelut",
@@ -181,6 +182,7 @@ const en = {
     ctaPrimary: "Request a quote",
     ctaSecondary: "View services",
     imageLabel: "Image placeholder",
+    imageAlt: "Close-up of copper domestic water pipes and elbow fittings",
   },
   services: {
     eyebrow: "Services",
